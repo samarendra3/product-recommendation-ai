@@ -59,7 +59,8 @@ export default function Chat({ chat, setChat, save }) {
         <input value={input} onChange={(e) => setInput(e.target.value)}
           placeholder="Please tell me about your query!" aria-label="Your query" />
         <button type="submit" className="primary">Ask</button>
-        <button type="submit" disabled={!count}
+        
+          <button type={count ? 'submit' : 'button'} disabled={!count}
           onClick={(e) => { e.preventDefault(); save(); setEnding(true); setNote('Saved'); }}>Save</button>
       </form>
       <span className="sr" role="status">{note}</span>
