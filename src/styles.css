@@ -45,3 +45,5 @@ aside .close,.top .menu{display:block}aside .close{border:0;align-self:flex-end}
 .cards{grid-template-columns:1fr}.welcome{margin-top:0}
 }
 .avatar{width:48px;height:48px;object-fit:contain}.big{width:64px;height:64px}
+
+aside a.new{margin:0;border-radius:0;padding:1rem;text-align:left}
