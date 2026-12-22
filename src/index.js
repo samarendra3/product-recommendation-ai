@@ -1,7 +1,7 @@
 import newChat from './assets/newchat.png';
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, Route, Routes, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import Chat from './Chat';
 import History from './History';
 import useStored from './useStored';
@@ -15,21 +15,20 @@ function App() {
   const [saved, setSaved] = useStored('conversations', []);
   const [theme, setTheme] = useStored('theme', 'light');
   const [menu, setMenu] = useState(false);
-  const navigate = useNavigate();
   useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
-  // keep an already saved conversation up to date with later feedback
+  // save the conversation automatically as it changes
   useEffect(() => {
-    setSaved((list) => (list.some((x) => x.id === chat.id) ? upsert(list, chat) : list));
+    setSaved((list) => (chat.messages.length ? upsert(list, chat) : list));
   }, [chat, setSaved]);
 
   const save = () => chat.messages.length && setSaved((list) => upsert(list, chat));
-  const restart = () => { save(); setChat(fresh()); setMenu(false); navigate('/'); };
+  const restart = () => { save(); setChat(fresh()); setMenu(false); };
 
   return (
     <div className="layout">
       <aside className={menu ? 'open' : ''}>
         <button type="button" className="close" onClick={() => setMenu(false)}>Close ✕</button>
-        <button type="button" className="new" onClick={restart}><img src={newChat} alt="" width="32" /> <span>Want new suggestion?</span></button>
+        <Link to="/" className="new" onClick={restart}><img src={newChat} alt="" width="32" /> <span>Want new suggestion?</span></Link>
         <Link to="/history" onClick={() => setMenu(false)}>Previous Suggestions</Link>
       </aside>
       <main>
